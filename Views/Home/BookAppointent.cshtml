@@ -1,0 +1,81 @@
+﻿@using Task_Hospital_1.dataModel
+@model List<Doctor>
+
+<h1>Book Appointment</h1>
+
+<form class="input-group mb-3" method="get" asp-action="BookAppointent">
+    <span class="input-group-text b-2 m-2">Doctor Name :</span>
+    <input type="text" class="form-control"
+           placeholder="Doctor Name"
+           name="DoctorName"
+           value="@ViewBag.FilterName" />
+
+    <span class="input-group-text b-2 m-2">Doctor Specialization :</span>
+    <input type="text" class="form-control"
+           placeholder="Doctor Specialization"
+           name="Specialization"
+           value="@ViewBag.FilterSpecialization" />
+
+    <button class="btn btn-primary b-2 m-2" type="submit">Filter</button>
+</form>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img class="card-img" src="~/images/@item.Img" style="width: 100%; height: auto;" alt="Doctor Image" />
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text">Specialization: @item.Specialization</p>
+
+                    <a asp-controller="Home" asp-action="CompleteAppointment"
+                       asp-route-doctorId="@item.DoctorId"
+                       asp-route-doctorName="@item.Name"
+                       class="btn btn-primary">
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+
+@* @using Task_Hospital_1.dataModel
+@model List<Doctor>
+<h1>Book Appointment</h1>
+<form class="input-group mb-3">
+    <span class="input-group-text b-2 m-2">Doctor Name :</span>
+    <input type="text" class="form-control" placeholder="Doctor Name" name="DoctorName" value="@ViewBag.FilterName"  />
+
+    <span class="input-group-text b-2 m-2">Doctor Specialization :</span>
+    <input type="text" class="form-control" placeholder="Doctor Specialization" name="Specialization" value="@ViewBag.FilterSpecialization" />
+
+   
+    <button class="btn btn-primary b-2 m-2" type="submit">Add filter</button>
+        </form>
+<div class="row">
+    @foreach (var item in @Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img class="card-img" src="~/images/@item.Img" style="width: 100%; height: auto;" alt="Doctor Image">
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text">Specialization: @item.Specialization</p>
+                    <a asp-controller="Home" asp-action="CompleteAppointment"
+                       asp-route-doctorId="@item.DoctorId"
+                       asp-route-doctorName="@item.Name"
+                       class="btn btn-primary">Book Appointment</a>
+
+                </div>
+            </div>
+        </div>
+
+
+
+    }
+</div> *@
